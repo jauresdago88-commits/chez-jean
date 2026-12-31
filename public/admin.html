@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Chez Jean</title>
+<style>
+:root{--vin:#641219;--or:#d4a24c;--fond:#f5f4f0;--carte:#fff;--bord:#e5dfd8}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:var(--fond);max-width:680px;margin:0 auto;padding:16px}
+header{background:var(--vin);color:#fff;padding:16px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:14px;margin-top:14px;display:grid;gap:10px}
+input,select,button{padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px}
+button{background:var(--vin);color:#fff;border:0;font-weight:700;cursor:pointer}
+button.sec{background:#e5e7eb;color:#111}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--bord);padding:10px 0}
+.muted{color:#666;font-size:13px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div><strong>Chez Jean — Espace Gérant</strong><div class="muted" style="color:#f3d59b" id="userEmail">Déconnecté</div></div>
+  <button id="btnLogout" class="sec hide" type="button">Quitter</button>
+</header>
+
+<section class="card" id="loginBox">
+  <h2>Connexion gérant</h2>
+  <input id="email" type="email" placeholder="Email gérant">
+  <input id="pass" type="password" placeholder="Mot de passe">
+  <button id="btnLogin" type="button">Se connecter</button>
+  <div class="muted" id="loginMsg"></div>
+</section>
+
+<div id="panel" class="hide">
+  <section class="card">
+    <h2>Ajouter / Mettre à jour un article</h2>
+    <input id="itemId" type="hidden">
+    <div class="row">
+      <select id="univers">
+        <option value="resto">Restaurant</option>
+        <option value="pat">Pâtisserie</option>
+        <option value="epicerie">Épicerie fine</option>
+      </select>
+      <input id="cat" type="text" placeholder="Catégorie (ex: Plats, Gâteaux)">
+    </div>
+    <input id="nom" type="text" placeholder="Nom du plat / produit">
+    <input id="desc" type="text" placeholder="Description courte">
+    <div class="row">
+      <input id="prix" type="number" placeholder="Prix FCFA (ex: 7500)">
+      <input id="photo" type="url" placeholder="URL photo (https://...)">
+    </div>
+    <label class="muted"><input id="dispo" type="checkbox" checked style="width:auto"> Disponible à la vente</label>
+    <div class="row">
+      <button id="btnSave" type="button">Enregistrer + Logger</button>
+      <button id="btnReset" class="sec" type="button">Vider</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Catalogue en direct</h2>
+    <div id="listeMenu"></div>
+  </section>
+
+  <section class="card">
+    <h2>Dernières commandes WhatsApp (log site)</h2>
+    <div id="listeOrders" class="muted">Chargement...</div>
+  </section>
+
+  <section class="card">
+    <h2>Journal d'audit (modifications gérant)</h2>
+    <div id="listeLogs" class="muted">Chargement...</div>
+  </section>
+</div>
+
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>
