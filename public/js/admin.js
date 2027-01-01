@@ -73,7 +73,7 @@ try {
 const id = ($("#itemId")?.value || "").trim();
 const data = {
 univers: $("#univers")?.value || "restaurant",
-categorie: ($("#categorie")?.value || "plats").trim(),
+categorie: ($("#cat")?.value || "plats").trim(),
 nom: ($("#nom")?.value || "").trim(),
 desc: ($("#desc")?.value || "").trim(),
 prix: Number(("#prix")?.value || 0),
@@ -100,7 +100,7 @@ btn.disabled = false;
 };
 }
 function renderMenu(items) {
-const list = $("#listeMenu") \vert{}\vert{} ("#liste");
+const list = $("#listeMenu") || ("#liste");
 if (!list) return;
 list.innerHTML = "";
 items.forEach((item) => {
@@ -156,7 +156,7 @@ unsubs.push(unsubMenu);
 onAuthStateChanged(auth, (user) => {
 const statusEl = $("#userEmail");
 const loginBox = $("#loginBox");
-const appBox = $("#appBox") \vert{}\vert{} $("#adminPanel");
+const appBox = $("#appBox") || $("#adminPanel");
 if (user) {
 if (statusEl) statusEl.textContent = "Connecté : " + (user.email || user.uid);
 if (loginBox) loginBox.classList.add("hide");
