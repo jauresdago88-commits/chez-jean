@@ -166,3 +166,43 @@ document.addEventListener("change", (ev) => {
   };
   reader.readAsDataURL(file);
 });
+
+});
+
+// Compression photo sécurisée pour Firestore (< 1 Mo)
+document.addEventListener("change", (ev) => {
+  const input = ev.target;
+  if (!input || input.id !== "photoFile") return;
+  const file = input.files?.[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 600;
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+
+      let quality = 0.62;
+      let dataUrl = canvas.toDataURL("image/jpeg", quality);
+      while (dataUrl.length > 750000 && quality > 0.25) {
+        quality -= 0.1;
+        dataUrl = canvas.toDataURL("image/jpeg", quality);
+      }
+
+      const photoInput = document.querySelector("#photo");
+      const previewEl = document.querySelector("#photoPreview");
+      if (photoInput) photoInput.value = dataUrl;
+      if (previewEl) {
+        previewEl.src = dataUrl;
+        previewEl.style.display = "block";
+      }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+});
