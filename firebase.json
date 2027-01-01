@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "public",
+    "public": "docs",
     "rewrites": [
       { "source": "/admin", "destination": "/admin.html" }
     ],

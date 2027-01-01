@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function connecte(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function moi() { return connecte('MON_UID'); }
+    function gerant() { return connecte('UID_GERANT') || moi(); }
+
+    match /menu/{id} {
+      allow read: if true;
+      allow write: if gerant();
+    }
+    match /evenements/{id} {
+      allow read: if true;
+      allow write: if gerant();
+    }
+    match /commandes/{id} {
+      allow create: if true;
+      allow read, update, delete: if gerant();
+    }
+    match /logs/{id} {
+      allow create: if gerant();
+      allow read: if moi();
+    }
+  }
+}
