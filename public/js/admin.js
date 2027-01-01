@@ -29,7 +29,8 @@ $("#btnReset").onclick = resetForm;
 
 $("#btnSave").onclick = async () => {
   const user = auth.currentUser;
-  if (!user) return;
+  if (!user) return alert("Connectez-vous d'abord.");
+  const btn = $("#btnSave");
   const id = $("#itemId").value.trim();
   const data = {
     univers: $("#univers").value,
@@ -42,6 +43,9 @@ $("#btnSave").onclick = async () => {
     updatedAt: serverTimestamp()
   };
   if (!data.nom) return alert("Nom requis");
+  if (data.photo.length > 900000) return alert("Photo trop lourde pour Firestore. Choisissez une image plus légère.");
+  btn.disabled = true;
+  try {
 
   if (id) {
     const prev = cacheMenu.get(id) || {};
@@ -60,6 +64,12 @@ $("#btnSave").onclick = async () => {
     });
   }
   resetForm();
+  alert("Enregistré.");
+  } catch (e) {
+    alert("Erreur enregistrement : " + (e.message || e));
+  } finally {
+    btn.disabled = false;
+  }
 };
 
 onAuthStateChanged(auth, (user) => {
