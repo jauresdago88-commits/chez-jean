@@ -16,16 +16,16 @@ orderBy,
 limit,
 serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-​const $ = (s) => document.querySelector(s);
+const $ = (s) => document.querySelector(s);
 let cacheMenu = new Map();
 let unsubs = [];
-​function clearSubs() {
+function clearSubs() {
 unsubs.forEach((u) => {
 try { u(); } catch (_) {}
 });
 unsubs = [];
 }
-​function resetForm() {
+function resetForm() {
 if ($("#itemId")) ("#itemId").value = "";
 if (("#nom")) ("#nom").value = "";
 if (("#desc")) ("#desc").value = "";
@@ -33,11 +33,11 @@ if (("#prix")) ("#prix").value = "";
 if (("#photo")) ("#photo").value = "";
 if (("#photoPreview")) {
 $("#photoPreview").src = "";
-("#photoPreview").style.display = "none";
+("#photoPreview").classList.add("hide");
 }
 if (("#dispo")) $("#dispo").checked = true;
 }
-​if ($("#btnLogin")) {
+if ($("#btnLogin")) {
 $("#btnLogin").onclick = async () => {
 const msg = ("#loginMsg");
 if (msg) msg.textContent = "Connexion...";
@@ -51,7 +51,7 @@ if (msg) msg.textContent = "Erreur : " + (e?.message || e);
 }
 };
 }
-​if ($("#btnLogout")) {
+if ($("#btnLogout")) {
 $("#btnLogout").onclick = async () => {
 try {
 await signOut(auth);
@@ -60,10 +60,10 @@ console.error("Logout error:", e);
 }
 };
 }
-​if ($("#btnReset")) {
+if ($("#btnReset")) {
 $("#btnReset").onclick = resetForm;
 }
-​if (("#btnSave")) {
+if (("#btnSave")) {
 $("#btnSave").onclick = async () => {
 const btn = $("#btnSave");
 const statusEl = $("#saveMsg");
@@ -81,16 +81,16 @@ photo: (("#photo")?.value || "").trim(),
 dispo: Boolean(("#dispo")?.checked),
 updatedAt: serverTimestamp()
 };
-​if (!data.nom) {
+if (!data.nom) {
 throw new Error("Le nom du plat est obligatoire.");
 }
-​if (id) {
+if (id) {
 await setDoc(doc(db, "menu", id), data, { merge: true });
 } else {
 data.createdAt = serverTimestamp();
 await addDoc(collection(db, "menu"), data);
 }
-​resetForm();
+resetForm();
 if (statusEl) statusEl.textContent = "Enregistré.";
 } catch (e) {
 if (statusEl) statusEl.textContent = "Erreur : " + (e?.message || e);
@@ -99,7 +99,7 @@ btn.disabled = false;
 }
 };
 }
-​function renderMenu(items) {
+function renderMenu(items) {
 const list = $("#listeMenu") \vert{}\vert{} ("#liste");
 if (!list) return;
 list.innerHTML = "";
@@ -132,7 +132,7 @@ console.error("Delete error:", e);
 list.appendChild(div);
 });
 }
-​function startListeners() {
+function startListeners() {
 clearSubs();
 const qMenu = query(collection(db, "menu"), orderBy("nom"), limit(100));
 const unsubMenu = onSnapshot(
@@ -153,23 +153,23 @@ console.error("Firestore menu error:", err);
 );
 unsubs.push(unsubMenu);
 }
-​onAuthStateChanged(auth, (user) => {
-const statusEl = $("#authStatus");
+onAuthStateChanged(auth, (user) => {
+const statusEl = $("#userEmail");
 const loginBox = $("#loginBox");
 const appBox = $("#appBox") \vert{}\vert{} $("#adminPanel");
-​if (user) {
+if (user) {
 if (statusEl) statusEl.textContent = "Connecté : " + (user.email || user.uid);
-if (loginBox) loginBox.style.display = "none";
-if (appBox) appBox.style.display = "block";
+if (loginBox) loginBox.classList.add("hide");
+if (appBox) appBox.classList.remove("hide");
 startListeners();
 } else {
 clearSubs();
 if (statusEl) statusEl.textContent = "Déconnecté";
-if (loginBox) loginBox.style.display = "block";
-if (appBox) appBox.style.display = "none";
+if (loginBox) loginBox.classList.remove("hide");
+if (appBox) appBox.classList.add("hide");
 }
 });
-​// Prise de photo directe + compression auto (base64)
+// Prise de photo directe + compression auto (base64)
 const photoFileInput = document.querySelector("#photoFile");
 const photoPreviewEl = document.querySelector("#photoPreview");
 if (photoFileInput) {
@@ -192,7 +192,7 @@ const photoInput = document.querySelector("#photo");
 if (photoInput) photoInput.value = dataUrl;
 if (photoPreviewEl) {
 photoPreviewEl.src = dataUrl;
-photoPreviewEl.style.display = "block";
+photoPreviewEl.classList.remove("hide");
 }
 };
 img.src = e.target.result;
